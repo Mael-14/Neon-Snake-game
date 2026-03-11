@@ -178,13 +178,13 @@ export const SnakeGame: React.FC<{ onScoreChange: (score: number) => void }> = (
         <span>Y_COORD: {snake[0].y.toString().padStart(2, '0')}</span>
         <span>VEL_MOD: 1.0x</span>
       </div>
-      <div className="relative border border-white/10 tech-border p-1 bg-white/[0.02]">
-        <div className="relative border border-neon-cyan/30 overflow-hidden">
+      <div className="relative border border-white/10 tech-border p-1 bg-white/[0.02] w-full max-w-[400px]">
+        <div className="relative border border-neon-cyan/30 overflow-hidden aspect-square">
           <canvas
             ref={canvasRef}
             width={400}
             height={400}
-            className="block"
+            className="w-full h-full block"
           />
           {(isGameOver || isPaused) && (
           <div className="absolute inset-0 bg-black/90 flex flex-col items-center justify-center backdrop-blur-md">

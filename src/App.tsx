@@ -39,25 +39,25 @@ export default function App() {
       <motion.header 
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="mb-12 text-center z-10"
+        className="mb-8 lg:mb-12 text-center z-10 w-full"
       >
         <div className="flex flex-col items-center justify-center gap-2 mb-4">
-          <Zap className="text-neon-lime animate-pulse mb-2" size={40} />
+          <Zap className="text-neon-lime animate-pulse mb-2" size={32} />
           <h1 
-            className="text-6xl font-black tracking-tighter text-white italic uppercase glitch"
+            className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tighter text-white italic uppercase glitch"
             data-text="MAEL sanke game"
           >
             MAEL <span className="text-neon-cyan neon-text-cyan">sanke</span> game
           </h1>
         </div>
-        <div className="flex items-center justify-center gap-4 text-white/40 text-[10px] uppercase tracking-[0.8em] font-bold">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-white/40 text-[8px] sm:text-[10px] uppercase tracking-[0.4em] sm:tracking-[0.8em] font-bold px-4">
           <span className="flex items-center gap-1"><Terminal size={12} /> SYSTEM_ACTIVE</span>
           <div className="w-1 h-1 bg-neon-magenta rounded-full animate-ping" />
           <span>ENCRYPTED_BEATS</span>
         </div>
       </motion.header>
 
-      <main className="flex flex-col lg:flex-row items-start justify-center gap-16 z-10 w-full max-w-7xl">
+      <main className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 lg:gap-16 z-10 w-full max-w-7xl">
         {/* Left Side: Stats/Info (Desktop) */}
         <motion.div 
           initial={{ x: -100, opacity: 0 }}
@@ -100,9 +100,9 @@ export default function App() {
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', damping: 12 }}
-          className="relative group"
+          className="relative group w-full max-w-[400px] lg:max-w-none flex justify-center"
         >
-          <div className="absolute -inset-4 bg-neon-cyan/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute -inset-4 bg-neon-cyan/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden lg:block" />
           <SnakeGame onScoreChange={setScore} />
         </motion.div>
 
@@ -111,7 +111,7 @@ export default function App() {
           initial={{ x: 100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.4, type: 'spring' }}
-          className="w-full max-w-md"
+          className="w-full max-w-[400px] lg:max-w-md"
         >
           <MusicPlayer />
         </motion.div>
